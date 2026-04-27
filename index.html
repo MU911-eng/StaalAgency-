@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Staalkraal — Digital Marketing for Trades & Automotive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --background:     hsl(260 87% 3%);
+  --foreground:     hsl(40 6% 95%);
+  --card:           hsl(240 6% 9%);
+  --muted:          hsl(240 4% 16%);
+  --muted-fg:       hsl(240 5% 65%);
+  --primary:        hsl(262 83% 58%);
+  --border:         hsl(240 4% 20%);
+  --hero-heading:   hsl(40 10% 96%);
+  --hero-sub:       hsl(40 6% 82%);
+  --radius:         0.75rem;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.liquid-glass {
+  background: rgba(255,255,255,0.01);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,0.15) 80%,rgba(255,255,255,0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  position: relative;
+  z-index: 10;
+}
+.nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:-0.03em; color:var(--foreground); text-decoration:none; }
+.nav-logo em { color:var(--primary); font-style:normal; }
+.nav-links { display:flex; align-items:center; gap:4px; list-style:none; }
+.nav-links button { background:none; border:none; color:rgba(242,234,226,0.9); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:400; padding:6px 14px; cursor:pointer; border-radius:8px; display:flex; align-items:center; gap:4px; transition:background 0.2s; }
+.nav-links button:hover { background:rgba(255,255,255,0.06); }
+.nav-links .chevron { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.nav-signup { background:rgba(255,255,255,0.01); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); box-shadow:inset 0 1px 1px rgba(255,255,255,0.1); color:var(--foreground); border:none; border-radius:100px; padding:8px 16px; font-family:'DM Sans',sans-serif; font-size:14px; cursor:pointer; position:relative; overflow:hidden; transition:background 0.2s; text-decoration:none; display:inline-block; }
+.nav-signup::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1px; background:linear-gradient(180deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,0.15) 80%,rgba(255,255,255,0.45) 100%); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+.nav-signup:hover { background:rgba(255,255,255,0.05); }
+.nav-divider { margin-top:3px; width:100%; height:1px; background:linear-gradient(90deg,transparent,rgba(242,234,226,0.20),transparent); }
+.hero-section { background:var(--background); position:relative; overflow:hidden; min-height:100vh; display:flex; flex-direction:column; }
+.hero-section::before { content:''; position:absolute; top:20%; left:50%; transform:translateX(-50%); width:900px; height:500px; background:radial-gradient(ellipse at center,hsl(262 83% 30% / 0.35) 0%,transparent 70%); pointer-events:none; }
+.hero-body { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 16px 100px; text-align:center; position:relative; z-index:2; }
+.hero-pill { display:inline-flex; align-items:center; gap:8px; border-radius:100px; padding:6px 14px; font-size:12px; color:var(--muted-fg); letter-spacing:0.07em; text-transform:uppercase; margin-bottom:32px; position:relative; }
+.hero-pill-dot { width:6px; height:6px; border-radius:50%; background:var(--primary); animation:blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.btn-hero-secondary { background:rgba(255,255,255,0.01); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); box-shadow:inset 0 1px 1px rgba(255,255,255,0.1); color:var(--foreground); border:none; border-radius:100px; padding:18px 32px; font-family:'DM Sans',sans-serif; font-size:16px; font-weight:400; cursor:pointer; position:relative; overflow:hidden; transition:background 0.2s,transform 0.2s; text-decoration:none; display:inline-block; }
+.btn-hero-secondary::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1.4px; background:linear-gradient(180deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,0.15) 80%,rgba(255,255,255,0.45) 100%); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+.btn-hero-secondary:hover { background:rgba(255,255,255,0.05); transform:translateY(-2px); }
+.btn-hero-primary { background:var(--primary); color:#fff; border:none; border-radius:100px; padding:18px 36px; font-family:'DM Sans',sans-serif; font-size:16px; font-weight:500; cursor:pointer; text-decoration:none; display:inline-block; transition:opacity 0.2s,transform 0.2s; margin-right:12px; }
+.btn-hero-primary:hover { opacity:0.85; transform:translateY(-2px); }
+.video-section { position:relative; width:100%; overflow:hidden; min-height:70vh; }
+.video-section video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+.video-grad-top { position:absolute; inset:0; background:linear-gradient(to bottom,var(--background) 0%,transparent 30%,transparent 70%,var(--background) 100%); z-index:1; pointer-events:none; }
+.video-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; padding:64px 16px 96px; gap:80px; }
+.video-spacer { height:160px; }
+.section { padding:100px 48px; }
+.section-label { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--primary); margin-bottom:14px; }
+.section-title { font-family:'Syne',sans-serif; font-size:clamp(32px,4vw,54px); font-weight:800; line-height:1.05; letter-spacing:-0.03em; color:var(--foreground); max-width:600px; }
+.section-body { font-size:17px; color:var(--muted-fg); line-height:1.7; max-width:500px; font-weight:300; margin-top:18px; }
+.stats-section { background:hsl(240 6% 7%); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:56px; }
+.stat-card { background:var(--card); padding:44px 36px; }
+.stat-num { font-family:'Syne',sans-serif; font-size:clamp(36px,5vw,64px); font-weight:800; line-height:1; letter-spacing:-0.04em; color:var(--foreground); }
+.stat-num .p { color:var(--primary); }
+.stat-label { font-size:14px; color:var(--muted-fg); margin-top:10px; line-height:1.5; font-weight:300; max-width:180px; }
+.serve-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; }
+.serve-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.serve-card { background:var(--card); padding:36px; transition:background 0.3s; cursor:default; }
+.serve-card:hover { background:hsl(240 6% 11%); }
+.serve-num { font-size:11px; font-weight:700; letter-spacing:0.1em; color:hsl(240 4% 30%); margin-bottom:24px; }
+.serve-icon { font-size:24px; margin-bottom:14px; }
+.serve-name { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--foreground); margin-bottom:8px; }
+.serve-desc { font-size:13px; color:var(--muted-fg); line-height:1.6; font-weight:300; }
+.services-bg { background:hsl(240 6% 7%); border-top:1px solid var(--border); }
+.service-row { display:flex; align-items:center; justify-content:space-between; padding:26px 0; border-bottom:1px solid var(--border); transition:padding-left 0.3s; cursor:default; }
+.service-row:first-child { border-top:1px solid var(--border); }
+.service-row:hover { padding-left:10px; }
+.svc-left { display:flex; align-items:center; gap:20px; }
+.svc-num { font-size:12px; color:hsl(240 4% 30%); font-weight:600; letter-spacing:0.06em; min-width:28px; }
+.svc-name { font-family:'Syne',sans-serif; font-size:clamp(18px,2.5vw,30px); font-weight:700; color:var(--foreground); letter-spacing:-0.02em; }
+.svc-desc { font-size:13px; color:var(--muted-fg); max-width:340px; text-align:right; line-height:1.5; font-weight:300; }
+.svc-arrow { font-size:18px; color:hsl(240 4% 30%); margin-left:20px; transition:color 0.2s,transform 0.2s; }
+.service-row:hover .svc-arrow { color:var(--primary); transform:translateX(4px); }
+.ams-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.ams-pillars { margin-top:40px; }
+.ams-pillar { display:flex; gap:20px; padding:28px 0; border-bottom:1px solid var(--border); }
+.ams-pillar:first-child { border-top:1px solid var(--border); }
+.ams-pnum { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:0.08em; min-width:26px; padding-top:3px; }
+.ams-ptitle { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; color:var(--foreground); margin-bottom:6px; letter-spacing:-0.02em; }
+.ams-pbody { font-size:13px; color:var(--muted-fg); line-height:1.7; font-weight:300; }
+.ams-right { padding-top:72px; }
+.ams-badge { border-radius:14px; padding:30px 36px; margin-bottom:24px; background:hsl(262 83% 8%); border:1px solid hsl(262 83% 25% / 0.4); }
+.ams-badge-label { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--primary); margin-bottom:6px; }
+.ams-badge-title { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:var(--foreground); letter-spacing:-0.03em; }
+.mansion-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:28px 32px; }
+.mansion-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--foreground); margin-bottom:8px; }
+.mansion-body { font-size:13px; color:var(--muted-fg); line-height:1.7; font-weight:300; }
+.hiw-bg { background:hsl(240 6% 7%); border-top:1px solid var(--border); }
+.hiw-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:56px; }
+.hiw-card { background:var(--card); padding:44px 32px; }
+.hiw-num { font-family:'Syne',sans-serif; font-size:44px; font-weight:800; color:var(--border); line-height:1; margin-bottom:20px; }
+.hiw-title { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--foreground); margin-bottom:10px; }
+.hiw-body { font-size:13px; color:var(--muted-fg); line-height:1.7; font-weight:300; }
+.hiw-tag { display:inline-block; margin-top:20px; background:hsl(262 83% 10%); border:1px solid hsl(262 83% 30% / 0.4); border-radius:100px; padding:4px 12px; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--primary); }
+.cta-section { text-align:center; border-top:1px solid var(--border); }
+.cta-inner { max-width:680px; margin:0 auto; }
+.cta-title { font-family:'Syne',sans-serif; font-size:clamp(36px,6vw,72px); font-weight:800; line-height:1.02; letter-spacing:-0.04em; color:var(--foreground); }
+.cta-title .p { color:var(--primary); }
+.cta-sub { font-size:17px; color:var(--muted-fg); margin:20px auto 44px; max-width:440px; font-weight:300; line-height:1.6; }
+.cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.cta-contacts { display:flex; gap:48px; justify-content:center; margin-top:56px; padding-top:48px; border-top:1px solid var(--border); }
+.cta-contact-label { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:hsl(240 4% 30%); margin-bottom:6px; }
+.cta-contact-value { font-size:15px; color:var(--foreground); font-weight:500; text-decoration:none; }
+.cta-contact-value:hover { color:var(--primary); }
+footer { background:hsl(240 6% 7%); border-top:1px solid var(--border); padding:64px 48px 36px; }
+.footer-top { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:56px; }
+.footer-brand { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.03em; color:var(--foreground); margin-bottom:12px; }
+.footer-brand em { color:var(--primary); font-style:normal; }
+.footer-desc { font-size:13px; color:var(--muted-fg); line-height:1.7; font-weight:300; max-width:260px; }
+.footer-col-title { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-fg); margin-bottom:18px; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-links a { font-size:13px; color:var(--muted-fg); text-decoration:none; font-weight:300; transition:color 0.2s; }
+.footer-links a:hover { color:var(--foreground); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:28px; border-top:1px solid var(--border); }
+.footer-copy { font-size:12px; color:hsl(240 4% 30%); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+body::after { content:''; position:fixed; inset:0; z-index:999; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); opacity:0.35; }
+@media (max-width:900px) {
+  .nav-links { display:none; }
+  .navbar { padding:16px 20px; }
+  .section { padding:72px 24px; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .serve-grid { grid-template-columns:1fr 1fr; }
+  .serve-header { flex-direction:column; align-items:flex-start; gap:16px; }
+  .ams-grid { grid-template-columns:1fr; gap:40px; }
+  .hiw-grid { grid-template-columns:1fr 1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:600px) {
+  .serve-grid { grid-template-columns:1fr; }
+  .hiw-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr; }
+  .cta-contacts { flex-direction:column; gap:24px; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero-section" id="top">
+  <nav class="navbar">
+    <a href="#top" class="nav-logo">Staal<em>kraal</em></a>
+    <ul class="nav-links">
+      <li><button>Who We Serve<svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button></li>
+      <li><button>Services</button></li>
+      <li><button>Our System</button></li>
+      <li><button>Contact<svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button></li>
+    </ul>
+    <a href="mailto:info@staalkrag.co.za" class="nav-signup">Email Us</a>
+  </nav>
+  <div class="nav-divider"></div>
+  <div class="hero-body">
+    <div style="text-align:center;margin-bottom:48px;animation:fadeUp 0.9s 0.05s ease both;">
+      <h1 style="font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,100px);font-weight:800;line-height:1.05;letter-spacing:-0.04em;color:#fff;margin-bottom:16px;">
+        Welcome to the<br/>
+        <span style="background-image:linear-gradient(223deg,#E8E4DF 0%,#ff4d00 104.15%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;">Revolution</span><br/>
+        of the Township.
+      </h1>
+      <p style="font-size:clamp(15px,1.4vw,19px);color:hsl(40 6% 72%);max-width:520px;margin:0 auto;font-weight:300;line-height:1.7;opacity:0.85;">
+        Gauteng's trades &amp; auto businesses deserve to be found. We put township-rooted workshops, mechanics and tradespeople on the digital map — so the right customers call you first.
+      </p>
+    </div>
+    <div style="animation:fadeUp 0.9s 0.15s ease both;">
+      <a href="mailto:info@staalkrag.co.za" class="btn-hero-primary">Email Us</a>
+      <a href="#system" class="btn-hero-secondary">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<section class="video-section">
+  <video id="hero-video" autoplay muted playsinline>
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260308_114720_3dabeb9e-2c39-4907-b747-bc3544e2d5b7.mp4" type="video/mp4"/>
+  </video>
+  <div class="video-grad-top"></div>
+  <div class="video-content"><div class="video-spacer"></div></div>
+</section>
+
+<section class="section stats-section">
+  <div class="reveal">
+    <div class="section-label">The Reality</div>
+    <h2 class="section-title">Your competitor is<br/>already online.</h2>
+    <p class="section-body">Your next customer is on Google right now. If you don't show up, they call someone else — whether that someone is better than you or not.</p>
+  </div>
+  <div class="stats-grid reveal" style="transition-delay:.1s">
+    <div class="stat-card"><div class="stat-num">97<span class="p">%</span></div><div class="stat-label">of people search online before hiring a local trade or auto business</div></div>
+    <div class="stat-card"><div class="stat-num">3<span class="p">s</span></div><div class="stat-label">is all it takes for a customer to decide whether to trust your business</div></div>
+    <div class="stat-card"><div class="stat-num">R<span class="p">0</span></div><div class="stat-label">earned from every customer who searched for you and couldn't find you</div></div>
+    <div class="stat-card"><div class="stat-num"><span class="p">1</span>st</div><div class="stat-label">page of Google is the only page that counts — we put you there</div></div>
+  </div>
+</section>
+
+<section class="section" id="serve">
+  <div class="serve-header reveal">
+    <div>
+      <div class="section-label">Who We Serve</div>
+      <h2 class="section-title">Built for Trade<br/>&amp; Automotive.</h2>
+    </div>
+    <p style="color:var(--muted-fg);font-size:14px;max-width:300px;text-align:right;font-weight:300;line-height:1.6">Johannesburg · Pretoria · Surrounding areas.<br/>We don't spread thin across every industry.</p>
+  </div>
+  <div class="serve-grid reveal" style="transition-delay:.1s">
+    <div class="serve-card"><div class="serve-num">01</div><div class="serve-icon">🔧</div><div class="serve-name">Panel Beaters</div><div class="serve-desc">Show up the moment a customer needs accident repairs. Get found fast, get the job.</div></div>
+    <div class="serve-card"><div class="serve-num">02</div><div class="serve-icon">⚙️</div><div class="serve-name">Mechanics</div><div class="serve-desc">Turn "mechanic near me" searches into booked appointments, every single day.</div></div>
+    <div class="serve-card"><div class="serve-num">03</div><div class="serve-icon">🪟</div><div class="serve-name">Windscreen &amp; Auto Glass</div><div class="serve-desc">Capture urgent searches the moment a windscreen cracks. Speed = revenue.</div></div>
+    <div class="serve-card"><div class="serve-num">04</div><div class="serve-icon">🔩</div><div class="serve-name">Plumbers</div><div class="serve-desc">Be the first number a customer calls in an emergency. We make that happen.</div></div>
+    <div class="serve-card"><div class="serve-num">05</div><div class="serve-icon">⚡</div><div class="serve-name">Auto Electricians</div><div class="serve-desc">Dominate local searches and become the go-to auto electrician in your area.</div></div>
+    <div class="serve-card"><div class="serve-num">06</div><div class="serve-icon">🏗️</div><div class="serve-name">Commercial Repair</div><div class="serve-desc">Win bigger contracts with a professional online presence that builds trust.</div></div>
+  </div>
+</section>
+
+<section class="section services-bg" id="services">
+  <div class="reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Four services.<br/>One outcome: growth.</h2>
+  </div>
+  <div style="margin-top:56px" class="reveal">
+    <div class="service-row"><div class="svc-left"><span class="svc-num">01</span><span class="svc-name">Google Ads</span></div><span class="svc-desc">Targeted campaigns that put your business in front of customers actively searching for your service — right now.</span><span class="svc-arrow">→</span></div>
+    <div class="service-row"><div class="svc-left"><span class="svc-num">02</span><span class="svc-name">Search Engine Optimisation</span></div><span class="svc-desc">Long-term visibility on Google. We rank your business so customers find you organically, month after month.</span><span class="svc-arrow">→</span></div>
+    <div class="service-row"><div class="svc-left"><span class="svc-num">03</span><span class="svc-name">LinkedIn Marketing</span></div><span class="svc-desc">Reach decision-makers and commercial clients on the world's leading professional network. Built for B2B growth.</span><span class="svc-arrow">→</span></div>
+    <div class="service-row"><div class="svc-left"><span class="svc-num">04</span><span class="svc-name">Monthly Mansion Report™</span></div><span class="svc-desc">Our signature deliverable. Plain-language results every month — leads generated, what worked, and exactly what's next.</span><span class="svc-arrow">→</span></div>
+  </div>
+</section>
+
+<section class="section" id="system">
+  <div class="ams-grid">
+    <div>
+      <div class="section-label reveal">Our Approach</div>
+      <h2 class="section-title reveal" style="transition-delay:.05s">The Attention<br/>Mansion System™</h2>
+      <p class="section-body reveal" style="transition-delay:.1s">Four pillars. One outcome: your phone rings with the right customers. Not a campaign — a growth engine that compounds every month.</p>
+      <div class="ams-pillars reveal" style="transition-delay:.15s">
+        <div class="ams-pillar"><div class="ams-pnum">01</div><div><div class="ams-ptitle">Attention</div><div class="ams-pbody">Get in front of the right customers in your area — people actively searching for what you do.</div></div></div>
+        <div class="ams-pillar"><div class="ams-pnum">02</div><div><div class="ams-ptitle">Intelligence</div><div class="ams-pbody">Track what works, cut what doesn't. Every rand you spend is backed by real data.</div></div></div>
+        <div class="ams-pillar"><div class="ams-pnum">03</div><div><div class="ams-ptitle">Scale</div><div class="ams-pbody">Once we know what drives results, we scale it. More reach, more leads, more jobs.</div></div></div>
+        <div class="ams-pillar"><div class="ams-pnum">04</div><div><div class="ams-ptitle">Conversion</div><div class="ams-pbody">Traffic is worthless without bookings. We turn visits and enquiries into paying customers.</div></div></div>
+      </div>
+    </div>
+    <div class="ams-right reveal" style="transition-delay:.2s">
+      <div class="ams-badge"><div class="ams-badge-label">Proprietary Framework</div><div class="ams-badge-title">Attention Mansion<br/>System™</div></div>
+      <div class="mansion-card"><div class="mansion-title">📋 Mansion Report™</div><div class="mansion-body">Every month you get your Mansion Report™ — plain-language results, leads generated, and the plan ahead. Clear. Accountable. No jargon, ever.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section hiw-bg">
+  <div class="reveal">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">First lead in<br/>7 days.</h2>
+  </div>
+  <div class="hiw-grid reveal" style="transition-delay:.1s">
+    <div class="hiw-card"><div class="hiw-num">01</div><div class="hiw-title">Discovery Call</div><div class="hiw-body">We learn your business, your area, and the customers you want. Your strategy is built around you — no templates.</div><span class="hiw-tag">Day 1</span></div>
+    <div class="hiw-card"><div class="hiw-num">02</div><div class="hiw-title">Setup &amp; Build</div><div class="hiw-body">Website, Google Business, social media, tracking — your full digital foundation live within 7 days.</div><span class="hiw-tag">Days 2–7</span></div>
+    <div class="hiw-card"><div class="hiw-num">03</div><div class="hiw-title">Launch &amp; Activate</div><div class="hiw-body">We go live. Ads on, content publishing, traffic flowing to your business immediately.</div><span class="hiw-tag">Day 7</span></div>
+    <div class="hiw-card"><div class="hiw-num">04</div><div class="hiw-title">Report &amp; Grow</div><div class="hiw-body">Monthly Mansion Report™ lands in your inbox. Results reviewed, optimised, scaled. Repeat.</div><span class="hiw-tag">Ongoing</span></div>
+  </div>
+</section>
+
+<section class="section cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="display:flex;justify-content:center">Ready?</div>
+    <h2 class="cta-title">Your competitor<br/>won't wait.<br/><span class="p">Neither should you.</span></h2>
+    <p class="cta-sub">One conversation. No pressure. We'll show you exactly what it takes to get more customers calling your number.</p>
+    <div class="cta-btns">
+      <a href="mailto:info@staalkrag.co.za" class="btn-hero-primary" style="padding:18px 40px;font-size:16px">Email Us Now</a>
+      <a href="#system" class="btn-hero-secondary" style="font-size:16px">See How It Works</a>
+    </div>
+    <div class="cta-contacts">
+      <div><div class="cta-contact-label">Email</div><a href="mailto:info@staalkrag.co.za" class="cta-contact-value">info@staalkrag.co.za</a></div>
+      <div><div class="cta-contact-label">Location</div><span class="cta-contact-value">Gauteng, South Africa</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Staal<em>kraal</em></div>
+      <p class="footer-desc">Digital marketing built exclusively for automotive and trades businesses in Gauteng. Get found. Get called. Get booked.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#serve">Who We Serve</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#system">Our System</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Google Ads</a></li>
+        <li><a href="#services">SEO</a></li>
+        <li><a href="#services">LinkedIn Marketing</a></li>
+        <li><a href="#services">Monthly Mansion Report™</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:info@staalkrag.co.za">info@staalkrag.co.za</a></li>
+        <li><a href="#top">Gauteng, South Africa</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Staalkraal Agency. All rights reserved.</span>
+    <span class="footer-copy">Built for Gauteng's trades &amp; auto businesses.</span>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+(function () {
+  const video = document.getElementById('hero-video');
+  if (!video) return;
+  const FADE = 0.5;
+  let raf;
+  function tick() {
+    const t = video.currentTime, d = video.duration;
+    if (!d || isNaN(d)) { raf = requestAnimationFrame(tick); return; }
+    let opacity = 1;
+    if (t < FADE) opacity = t / FADE;
+    else if (t > d - FADE) opacity = (d - t) / FADE;
+    video.style.opacity = Math.max(0, Math.min(1, opacity));
+    raf = requestAnimationFrame(tick);
+  }
+  video.addEventListener('ended', () => {
+    video.style.opacity = 0;
+    cancelAnimationFrame(raf);
+    setTimeout(() => { video.currentTime = 0; video.play().catch(()=>{}); raf = requestAnimationFrame(tick); }, 100);
+  });
+  video.addEventListener('canplay', () => { video.play().catch(()=>{}); raf = requestAnimationFrame(tick); });
+  video.play().catch(()=>{});
+  raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
